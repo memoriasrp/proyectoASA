@@ -1,41 +1,48 @@
-import { IsNotEmpty, IsNumber, IsString, IsOptional, IsDate, IsDateString } from 'class-validator';
-import { Type } from 'class-transformer';
-export class CreateRegistrogastoDto {
+import { IsNotEmpty, IsNumber, IsString, IsOptional, IsIn } from 'class-validator';
+import { Type, Transform } from 'class-transformer';
 
+export class CreateRegistrogastoDto {
     @IsNotEmpty({ message: 'El socio es obligatorio' })
+    @IsString()
     idsocio: string;
 
-    @IsNotEmpty()
+    @IsNotEmpty({ message: 'El tipo de gasto es obligatorio' })
     @Type(() => Number)
     @IsNumber()
     idtipogasto: number;
 
     @IsNotEmpty({ message: 'El monto pactado es obligatorio' })
     @Type(() => Number)
-    @IsNumber({}, { message: 'montopactado debe ser un número' })
-    montopactado: number;
-
-    @IsNotEmpty({ message: 'El monto pagado es obligatorio' })
-    @Type(() => Number)
-    @IsNumber({}, { message: 'montopagado debe ser un número' })
-    montopagado: number;
-
-    @IsNotEmpty({ message: 'El detalle es obligatorio' })
-    @IsString()
-    detalle: string;
-
-    @IsNotEmpty({ message: 'El detalle es obligatorio' })
-    @Type(() => Number)
     @IsNumber()
-    idusuariocreacion?: number;
+    montopactado: number;
 
     @IsOptional()
     @Type(() => Number)
     @IsNumber()
-    idusuariopago?: number;
+    montopagado?: number;
 
-    @IsNotEmpty({ message: 'La fecha es obligatoria' })
-    @Type(() => Date) // 🟢 Convierte la cadena "2025-02-21" recibida en un objeto Date
-    @IsDate()
-    fecha?: Date;
+    // ✅ 1. Quita @IsNotEmpty y permite que viaje vacío o null
+    @IsOptional()
+    @Transform(({ value }) => (value === null ? '' : value))
+    @IsString()
+    detalle?: string;
+
+    @IsOptional()
+    @Type(() => Number)
+    @IsIn([1, 2])
+    moneda?: number;
+
+    @IsOptional()
+    fecha?: any;
+
+    // ✅ 2. Hazlo opcional y convierte null/vacío en undefined para que @IsNumber() no falle
+    @IsOptional()
+    @Transform(({ value }) => (value === null || value === '' ? undefined : Number(value)))
+    @IsNumber()
+    idusuariocreacion?: number;
+
+    @IsOptional()
+    @Transform(({ value }) => (value === null || value === '' ? undefined : Number(value)))
+    @IsNumber()
+    idusuariopago?: number;
 }

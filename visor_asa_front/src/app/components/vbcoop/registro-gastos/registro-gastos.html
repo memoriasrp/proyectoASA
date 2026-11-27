@@ -221,12 +221,11 @@
 
                         <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
                             <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">Fecha
-                                Fecha pagoaa:</label>
+                                Fecha pago:</label>
                             <input type="date" [(ngModel)]="nuevoGasto.fechaPago" name="fecha" required
                                 style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
                         </div>
                     </div>
-
                     <!-- 4. Observaciones -->
                     <div style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 15px;">
                         <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">Observaciones /
@@ -309,24 +308,41 @@
                             </option>
                         </select>
                     </div>
-                    <!-- 3. Monto Pactado y Fecha -->
+                    <!-- 3. Moneda, Monto Pactado y Fecha -->
                     <div style="display: flex; gap: 15px; margin-bottom: 15px;">
-                        <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
-                            <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">Monto Pactado
-                                (S/.):</label>
+
+                        <!-- Selector de Moneda -->
+                        <div style="flex: 0.8; display: flex; flex-direction: column; gap: 5px;">
+                            <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">
+                                Moneda:
+                            </label>
+                            <select [(ngModel)]="nuevoGasto.moneda" name="moneda" required
+                                style="padding: 9px; border: 1px solid #ccc; border-radius: 4px; color: #2c3e50; font-size: 0.9rem;">
+                                <option [ngValue]="1">Soles (S/.)</option>
+                                <option [ngValue]="2">Dólares ($)</option>
+                            </select>
+                        </div>
+
+                        <!-- Monto Pactado (Etiqueta dinámica según moneda) -->
+                        <div style="flex: 1.2; display: flex; flex-direction: column; gap: 5px;">
+                            <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">
+                                Monto Pactado ({{ nuevoGasto.moneda === 2 ? '$' : 'S/.' }}):
+                            </label>
                             <input type="number" step="0.01" [(ngModel)]="nuevoGasto.montopactado" name="montopactado"
                                 required placeholder="0.00"
                                 style="padding: 9px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
                         </div>
 
+                        <!-- Fecha Registro -->
                         <div style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
-                            <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">Fecha
-                                Registro:</label>
+                            <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">
+                                Fecha Registro:
+                            </label>
                             <input type="date" [(ngModel)]="nuevoGasto.fecha" name="fecha" required
                                 style="padding: 8px; border: 1px solid #ccc; border-radius: 4px; font-size: 0.9rem;">
                         </div>
-                    </div>
 
+                    </div>
                     <!-- 4. Observaciones -->
                     <div style="display: flex; flex-direction: column; gap: 5px; margin-bottom: 15px;">
                         <label style="font-size: 0.85rem; font-weight: bold; color: #34495e;">Observaciones /

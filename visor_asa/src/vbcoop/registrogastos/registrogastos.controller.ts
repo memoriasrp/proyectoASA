@@ -18,23 +18,25 @@ export class RegistrogastosController {
 
   @Post()
   @UseGuards(AuthGuard('jwt'))
-  create(@Body() body: any, @Req() req: Request) {
+  create(@Body() createRegistrogastoDto: CreateRegistrogastoDto, @Req() req: Request) {
     const usuario = req.user as any;
+    console.log('Usuario autenticado:');
     const idUsuarioReal = usuario?.id || 1;
-    const createRegistrogastoDto: CreateRegistrogastoDto = {
-      idsocio: body.idsocio,
-      idtipogasto: Number(body.idtipogastos),
-      montopactado: Number(body.montopactado || 0),
-      montopagado: Number(body.montopagado || 0),
-      detalle: body.detalle || '',
+    const createRegistrogasto: CreateRegistrogastoDto = {
+      idsocio: createRegistrogastoDto.idsocio,
+      idtipogasto: Number(createRegistrogastoDto.idtipogasto),
+      montopactado: Number(createRegistrogastoDto.montopactado || 0),
+      montopagado: Number(createRegistrogastoDto.montopagado || 0),
+      detalle: createRegistrogastoDto.detalle || '',
       idusuariocreacion: idUsuarioReal,
-      idusuariopago: Number(body.montopagado) > 0 ? idUsuarioReal : undefined,
-      fecha: body.fecha ? new Date(body.fecha) : new Date(),
+      idusuariopago: undefined,
+      fecha: createRegistrogastoDto.fecha ? new Date(createRegistrogastoDto.fecha) : new Date(),
+      moneda: Number(createRegistrogastoDto.moneda || 1),
     };
     return this.registrogastosService.create({
-      ...createRegistrogastoDto,
+      ...createRegistrogasto,
       idusuariocreacion: idUsuarioReal,
-      idusuariopago: createRegistrogastoDto.montopagado > 0 ? idUsuarioReal : undefined,
+      idusuariopago: undefined,
     }, idUsuarioReal);
   }
   @Get()

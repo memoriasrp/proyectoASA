@@ -33,6 +33,7 @@ export class RegistroGastosService {
 
 
   registrarGasto(formData: any): Observable<any> {
+    console.log('Enviando datos al backend:', formData);
     return this.http.post<any>(this.apiUrl, formData, { headers: this.getHeaders() });
   }
 

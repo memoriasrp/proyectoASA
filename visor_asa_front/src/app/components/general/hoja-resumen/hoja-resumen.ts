@@ -46,6 +46,7 @@ export class HojaResumen implements OnInit {
   totalGeneralAnos: number = 0;
   moneda: string = '';
   excluirCancelados = true;
+  verDatosAdicionales = false;
   fechaCalculo: string = new Date().toISOString().substring(0, 10);
   teaCompensatoria: number = 0;
   teaMoratoria: number = 0;

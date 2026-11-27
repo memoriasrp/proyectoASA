@@ -69,6 +69,7 @@
             </tr>
             <tr>
                 <td colspan="4"></td>
+
                 <td class="no-print">
                     <input type="checkbox" id="chkExcluirCastigados" [(ngModel)]="excluirCancelados"
                         (change)="recargarData();"
@@ -94,6 +95,194 @@
         <p class="mt-2 text-muted">Estructurando información...</p>
     </div>
 
+    <!-- CATEGORÍA: DATOS ADICIONALES -->
+    <!-- CATEGORÍA: DATOS ADICIONALES -->
+    <div class="categoria-bloque" *ngIf="!cargando ">
+        <div class="categoria-header">
+            <span class="categoria-titulo">Categoría: DATOS ADICIONALES</span>
+        </div>
+        <div class="categoria-body">
+
+            <!-- 1. INFORMACIÓN LABORAL Y ESTADO -->
+            <div class="gestion-card shadow-sm"
+                *ngIf="datosPersonales?.ocupacion || datosPersonales?.centrotra || datosPersonales?.centroruc || datosPersonales?.centrorubr || datosPersonales?.centrocarg || datosPersonales?.centrotel || datosPersonales?.dircentro || datosPersonales?.bloqueopor">
+                <div class="gestion-meta">
+                    <div class="meta-info">
+                        <span class="meta-fecha">🏢 Datos Laborales y Estado</span>
+                    </div>
+                    <span class="meta-usuario" *ngIf="datosPersonales?.bloqueopor">
+                        Bloqueado por: <strong class="text-danger">&nbsp;{{ datosPersonales?.bloqueopor }}</strong>
+                    </span>
+                </div>
+                <div class="gestion-detalle">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                        <tr
+                            *ngIf="datosPersonales?.ocupacion || datosPersonales?.centrotra || datosPersonales?.centroruc">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.ocupacion">
+                                <strong style="color: #495057;">Ocupación:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.ocupacion }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.centrotra">
+                                <strong style="color: #495057;">Centro de Trabajo:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.centrotra }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.centroruc">
+                                <strong style="color: #495057;">RUC Centro:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.centroruc }}</span>
+                            </td>
+                        </tr>
+                        <tr
+                            *ngIf="datosPersonales?.centrorubr || datosPersonales?.centrocarg || datosPersonales?.centrotel">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.centrorubr">
+                                <strong style="color: #495057;">Rubro:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.centrorubr }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.centrocarg">
+                                <strong style="color: #495057;">Cargo:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.centrocarg }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.centrotel">
+                                <strong style="color: #495057;">Tel. Centro:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.centrotel }}</span>
+                            </td>
+                        </tr>
+                        <tr *ngIf="datosPersonales?.dircentro || datosPersonales?.bloqueopor">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.dircentro"
+                                [attr.colspan]="datosPersonales?.bloqueopor ? 2 : 3">
+                                <strong style="color: #495057;">Dirección Centro:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.dircentro }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.bloqueopor">
+                                <strong style="color: #495057;">Bloqueado Por:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.bloqueopor }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 2. REPRESENTANTES LEGALES -->
+            <div class="gestion-card shadow-sm"
+                *ngIf="datosPersonales?.repres1 || datosPersonales?.cargo1 || datosPersonales?.docide1 || datosPersonales?.repres2 || datosPersonales?.cargo2 || datosPersonales?.docide2">
+                <div class="gestion-meta">
+                    <div class="meta-info">
+                        <span class="meta-fecha">👔 Representantes Legales</span>
+                    </div>
+                </div>
+                <div class="gestion-detalle">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                        <tr *ngIf="datosPersonales?.repres1 || datosPersonales?.cargo1 || datosPersonales?.docide1">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.repres1">
+                                <strong style="color: #495057;">Representante 1:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.repres1 }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.cargo1">
+                                <strong style="color: #495057;">Cargo 1:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.cargo1 }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.docide1">
+                                <strong style="color: #495057;">Doc. Identidad 1:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.docide1 }}</span>
+                            </td>
+                        </tr>
+                        <tr *ngIf="datosPersonales?.repres2 || datosPersonales?.cargo2 || datosPersonales?.docide2">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.repres2">
+                                <strong style="color: #495057;">Representante 2:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.repres2 }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.cargo2">
+                                <strong style="color: #495057;">Cargo 2:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.cargo2 }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.docide2">
+                                <strong style="color: #495057;">Doc. Identidad 2:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.docide2 }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 3. DATOS DEL CÓNYUGE -->
+            <div class="gestion-card shadow-sm"
+                *ngIf="datosPersonales?.conynomb || datosPersonales?.es_docide || datosPersonales?.es_ocupaci || datosPersonales?.es_centrot || datosPersonales?.es_centro2 || datosPersonales?.es_cargo || datosPersonales?.es_centrod">
+                <div class="gestion-meta">
+                    <div class="meta-info">
+                        <span class="meta-fecha">👥 Datos del Cónyuge</span>
+                    </div>
+                </div>
+                <div class="gestion-detalle">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                        <tr
+                            *ngIf="datosPersonales?.conynomb || datosPersonales?.es_docide || datosPersonales?.es_ocupaci">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.conynomb">
+                                <strong style="color: #495057;">Nombre Cónyuge:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.conynomb }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.es_docide">
+                                <strong style="color: #495057;">Doc. Identidad:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_docide }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.es_ocupaci">
+                                <strong style="color: #495057;">Ocupación:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_ocupaci }}</span>
+                            </td>
+                        </tr>
+                        <tr
+                            *ngIf="datosPersonales?.es_centrot || datosPersonales?.es_centro2 || datosPersonales?.es_cargo">
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.es_centrot">
+                                <strong style="color: #495057;">Centro Trabajo:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_centrot }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.es_centro2">
+                                <strong style="color: #495057;">Centro Trabajo 2:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_centro2 }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.es_cargo">
+                                <strong style="color: #495057;">Cargo:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_cargo }}</span>
+                            </td>
+                        </tr>
+                        <tr *ngIf="datosPersonales?.es_centrod">
+                            <td style="padding: 6px 12px;" colspan="3">
+                                <strong style="color: #495057;">Dirección Centro Cónyuge:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.es_centrod }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. BENEFICIARIOS Y TUTOR -->
+            <div class="gestion-card shadow-sm"
+                *ngIf="datosPersonales?.benefnom || datosPersonales?.benefdni || datosPersonales?.tutor">
+                <div class="gestion-meta">
+                    <div class="meta-info">
+                        <span class="meta-fecha">🛡️ Beneficiarios y Tutor</span>
+                    </div>
+                </div>
+                <div class="gestion-detalle">
+                    <table style="width: 100%; border-collapse: collapse; font-size: 0.95rem;">
+                        <tr>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.benefnom">
+                                <strong style="color: #495057;">Beneficiario:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.benefnom }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.benefdni">
+                                <strong style="color: #495057;">DNI Beneficiario:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.benefdni }}</span>
+                            </td>
+                            <td style="padding: 6px 12px;" *ngIf="datosPersonales?.tutor">
+                                <strong style="color: #495057;">Tutor:</strong>
+                                <span style="color: #212529; margin-left: 5px;">{{ datosPersonales?.tutor }}</span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
     <!-- CATEGORÍA: APORTES -->
     <div class="categoria-bloque" *ngIf="!cargando && datosAportes.length > 0">
         <div class="categoria-header">

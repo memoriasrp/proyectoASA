@@ -152,12 +152,27 @@ export class RegistrogastosService {
   }
 
   async update(id: number, updateRegistrogastoDto: UpdateRegistrogastoDto) {
-    // Verificar primero la existencia del registro
     await this.findOne(id);
-    console.log(updateRegistrogastoDto);
+
+    const { fecha, idusuariocreacion, idusuariopago, ...restoDatos } = updateRegistrogastoDto as any;
+
+    // Construye la fecha evitando el desfase UTC (-5h)
+    let fechaActualizada: Date | undefined = undefined;
+    if (fecha) {
+      const fechaSoloDia = String(fecha).slice(0, 10); // "YYYY-MM-DD"
+      fechaActualizada = new Date(`${fechaSoloDia}T12:00:00`);
+    }
+
     return await this.prisma.registrogastos.update({
       where: { id },
-      data: updateRegistrogastoDto,
+      data: {
+        ...restoDatos,
+        ...(restoDatos.idtipogasto !== undefined && { idtipogasto: Number(restoDatos.idtipogasto) }),
+        ...(restoDatos.montopactado !== undefined && { montopactado: Number(restoDatos.montopactado) }),
+        ...(restoDatos.montopagado !== undefined && { montopagado: Number(restoDatos.montopagado) }),
+        ...(restoDatos.moneda !== undefined && { moneda: Number(restoDatos.moneda) }),
+        ...(fechaActualizada && { fecha: fechaActualizada }),
+      },
       include: {
         socios: {
           select: {

@@ -1364,6 +1364,7 @@ model registrogastos {
   created_at             DateTime?             @default(now()) @db.Timestamp(6)
   nrodocumento           String?               @db.VarChar(50)
   idmovimientosprestamos Int?
+  moneda                 Int                   @default(1)
   movimientosprestamos   movimientosprestamos? @relation(fields: [idmovimientosprestamos], references: [id], map: "fk_registrogastos_movimientosprestamos")
   socios                 socios?               @relation(fields: [idsocio], references: [idsocio], onDelete: Restrict, map: "fk_registrogastos_socios")
   tipogastos             tipogastos            @relation(fields: [idtipogasto], references: [idtipogasto], map: "fk_registrogastos_tipogastos")

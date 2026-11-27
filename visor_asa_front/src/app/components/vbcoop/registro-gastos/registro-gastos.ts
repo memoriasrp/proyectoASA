@@ -56,7 +56,7 @@ export class RegistroGastos implements OnInit {
     observacion: '',
     montopagado: 0,
     fechaPago: new Date().toISOString().substring(0, 10),
-
+    moneda: 1,
   };
 
   // Variables para la Búsqueda Integrada con ng-select
@@ -171,6 +171,7 @@ export class RegistroGastos implements OnInit {
     this.nuevoGasto.montopactado = registro.montopactado;
     this.nuevoGasto.montopagado = registro.montopagado;
     this.nuevoGasto.id = registro.id;
+    this.nuevoGasto.moneda = registro.moneda;
     if (registro.fecha) {
       // Convertimos a objeto Date y extraemos el formato 'YYYY-MM-DD'
       const dateObj = new Date(registro.fecha);
@@ -187,7 +188,7 @@ export class RegistroGastos implements OnInit {
       const hoy = new Date();
       this.nuevoGasto.fechaPago = hoy.toISOString().split('T')[0];
     }
-
+    this.nuevoGasto.moneda = registro.moneda;
   }
   cerrarModalNuevoGasto(): void {
     this.mostrarModalGasto = false;
@@ -211,6 +212,7 @@ export class RegistroGastos implements OnInit {
       observacion: '',
       montopagado: 0,
       fechaPago: new Date().toISOString().substring(0, 10),
+      moneda: 1,
     };
   }
 
@@ -221,12 +223,12 @@ export class RegistroGastos implements OnInit {
     }
     const payload = {
       idsocio: this.nuevoGasto.idsocio,
-      idtipogastos: Number(this.nuevoGasto.idtipogasto),
+      idtipogasto: Number(this.nuevoGasto.idtipogasto),
       montopactado: Number(this.nuevoGasto.montopactado || 0),
       montopagado: Number(this.nuevoGasto.montopagado || 0),
       detalle: this.nuevoGasto.observacion,
-      fecha: this.nuevoGasto.fecha
-
+      fecha: this.nuevoGasto.fecha,
+      moneda: Number(this.nuevoGasto.moneda || 1)
     };
     if (!this.editar)
       this.registroGastosService.registrarGasto(payload).subscribe({
@@ -262,6 +264,7 @@ export class RegistroGastos implements OnInit {
     this.nuevoGasto.montopactado = registro.montopactado;
     this.nuevoGasto.montopagado = registro.montopagado;
     this.nuevoGasto.id = registro.id;
+    this.nuevoGasto.moneda = registro.moneda;
     if (registro.fecha) {
       // Convertimos a objeto Date y extraemos el formato 'YYYY-MM-DD'
       const dateObj = new Date(registro.fecha);
