@@ -197,4 +197,38 @@
         display: table-header-group !important;
         /* Repite encabezados si pasa a otra hoja */
     }
+
+    .tooltip-detalle {
+        display: none !important;
+    }
+}
+
+/* Estilos de pantalla (fuera de @media print) */
+.fila-movimiento {
+    position: relative;
+    transition: background-color 0.15s ease;
+}
+
+.fila-movimiento:hover {
+    background-color: #ebf5fb !important;
+}
+
+.tooltip-detalle {
+    display: none;
+    position: absolute;
+    left: 20px;
+    bottom: 100%;
+    background-color: #1e293b;
+    color: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    white-space: nowrap;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    z-index: 100;
+    pointer-events: none;
+}
+
+.fila-movimiento:hover .tooltip-detalle {
+    display: block;
 }

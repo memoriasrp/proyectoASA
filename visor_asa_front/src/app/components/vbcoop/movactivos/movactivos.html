@@ -96,19 +96,36 @@
                     <th style="padding: 12px;">Producto</th>
                     <th style="padding: 12px;">Fecha Movimiento</th>
                     <th style="padding: 12px; text-align: right;">Operacion</th>
-                    <th style="padding: 12px;">Cuota</th>
                     <th style="padding: 12px;  text-align: right;">Capital</th>
-                    <th style="padding: 12px; text-align: right;">Interes</th>
                     <th style="padding: 12px; text-align: right;">P.Total</th>
                     <th style="padding: 12px; text-align: right;">Saldo</th>
-                    <th style="padding: 12px;">Usuario</th>
+                    <th style="padding: 12px;">N.Operacion</th>
                     <th> <i class="fa-solid fa-pen"></i></th>
                 </tr>
             </thead>
             <tbody>
                 @for (item of movActivos; track $index) {
-                <tr style="border-bottom: 1px solid #f2f4f4;">
-                    <td style="padding: 12px; font-weight: bold; color: #7f8c8d;">{{ item.idsocio }}</td>
+                <tr class="fila-movimiento" style="border-bottom: 1px solid #f2f4f4;">
+                    <td style="padding: 12px; font-weight: bold; color: #7f8c8d; position: relative;">
+                        {{ item.idsocio }}
+                        @if (item.capital) {
+                        <div class="tooltip-detalle">
+                            📝 <strong># Cuota:</strong> {{ item.car_abo?.trim()?.toUpperCase() === 'C' ? 'DESEMBOLSO' :
+                            item.nrocuota }} <br>
+                            <strong># Documento:</strong> {{ item.idnumope }} <br>
+                            <strong>Capital:</strong> {{ item.capital | number:'1.2-2' }} <br>
+                            <strong>Interes:</strong> {{ item.interes | number:'1.2-2' }} <br>
+                            <strong>mora:</strong> {{ item.mora | number:'1.2-2' }} <br>
+                            <strong>Seguro:</strong> {{ item.seguro | number:'1.2-2' }} <br>
+                            <strong>Aporte:</strong> {{ item.aporte | number:'1.2-2' }} <br>
+                            <strong>Total:</strong> {{ item.total | number:'1.2-2' }} <br>
+                            <strong>Otros Gastos:</strong> {{ item.otrosgastos | number:'1.2-2' }} <br>
+                            <strong>F.Desembolso:</strong> {{ item.fechades | date:'dd/MM/yyyy':'UTC' }} <br>
+                            <strong>Usuario:</strong> {{ item.idusuario }} <br>
+
+                        </div>
+                        }
+                    </td>
                     <td style="padding: 12px; text-transform: uppercase;">{{ item.nombre }}</td>
                     <td style="padding: 12px;">{{ item.moneda === 'S' ? 'S/.' : '$' }}</td>
                     <td style="padding: 12px;">{{ item.idpagare}}</td>
@@ -116,10 +133,10 @@
 
 
                     <td style="padding: 12px;">{{ item.fecha | date:'dd/MM/yyyy':'UTC' }}</td>
-                    <td style="padding: 12px; text-transform: uppercase;">{{ item.operacion }} </td>
-                    <td style="padding: 12px; text-transform: uppercase;">{{ item.nrocuota }}</td>
+                    <td style="padding: 12px; text-transform: uppercase;">
+                        {{ item.operacion?.trim()?.toUpperCase() === 'DOC' ? 'T.D' : item.operacion }}
+                    </td>
                     <td style="padding: 12px; text-align: right;">{{ item.capital | number:'1.2-2'}}</td>
-                    <td style="padding: 12px; text-align: right;">{{ item.interes| number:'1.2-2' }}</td>
 
                     <td [style.color]="item.car_abo === 'C' ? '#EF6C00' : (item.car_abo === 'A' ? '#2E7D32' : '#2c3e50')"
                         style="padding: 12px; text-align: right; font-weight: bold;">
@@ -133,7 +150,7 @@
                         {{ item.saldo | number:'1.2-2' }}
 
                     </td>
-                    <td style="padding: 12px; text-align: right; ">{{ item.idusuario}}</td>
+                    <td style="padding: 12px; text-align: right; ">{{ item.idnumope}}</td>
                     <td>
                         <button [disabled]="!admin || item.car_abo === 'C'" (click)="editarRegistro(item)"
                             class="btn btn-warning btn-sm"
