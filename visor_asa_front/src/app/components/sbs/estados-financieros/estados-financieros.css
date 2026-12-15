@@ -1,0 +1,64 @@
+/* Contenedor relativo del badge de nota */
+.nota-hover-wrapper {
+    position: relative;
+    display: inline-block;
+}
+
+/* Cuadro flotante oculto por defecto */
+.nota-tooltip-box {
+    visibility: hidden;
+    opacity: 0;
+    width: 340px;
+    background-color: #1e293b;
+    /* Azul pizarra oscuro elegante */
+    color: #f8fafc;
+    text-align: left;
+    border-radius: 8px;
+    padding: 10px 12px;
+    position: absolute;
+    z-index: 1050;
+    right: 115%;
+    /* Se despliega hacia la izquierda para no desbordar la tabla */
+    top: 50%;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    pointer-events: none;
+    /* Evita parpadeos al mover el cursor */
+    border: 1px solid #334155;
+    font-weight: normal;
+    line-height: 1.4;
+}
+
+/* Flecha apuntando hacia el badge de la nota */
+.nota-tooltip-box::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 100%;
+    margin-top: -6px;
+    border-width: 6px;
+    border-style: solid;
+    border-color: transparent transparent transparent #1e293b;
+}
+
+/* Título dentro del tooltip */
+.nota-tooltip-header {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #38bdf8;
+    border-bottom: 1px solid #334155;
+    padding-bottom: 4px;
+    margin-bottom: 6px;
+}
+
+/* Texto del detalle */
+.nota-tooltip-body {
+    font-size: 0.8rem;
+    white-space: normal;
+}
+
+/* Mostrar al pasar el mouse */
+.nota-hover-wrapper:hover .nota-tooltip-box {
+    visibility: visible;
+    opacity: 1;
+}

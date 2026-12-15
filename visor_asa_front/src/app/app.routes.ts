@@ -30,6 +30,8 @@ import { Cronograma } from './components/vbcoop/cronograma/cronograma';
 import { HojaResumen } from './components/general/hoja-resumen/hoja-resumen';
 import { TipoGastos } from './components/configuracion/tipo-gastos/tipo-gastos';
 import { RegistroGastos } from './components/vbcoop/registro-gastos/registro-gastos';
+import { EstadosFinancieros } from './components/sbs/estados-financieros/estados-financieros';
+
 export const routes: Routes = [
     { path: '', redirectTo: 'login', pathMatch: 'full' },
     { path: 'login', component: Login },
@@ -54,7 +56,8 @@ export const routes: Routes = [
             { path: 'ahorros', component: Ahorros },
             { path: 'dpfs', component: Dpfs },
             { path: 'creditos', component: Creditos },
-            { path: 'asignar-id-socio', component: AsignarIdsocio }, // 👈 Tu nueva pantalla de nulos
+            { path: 'asignar-id-socio', component: AsignarIdsocio },
+            { path: 'estados-financieros', component: EstadosFinancieros },
             { path: '', redirectTo: 'inicio', pathMatch: 'full' } // Redirección interna por defecto
         ]
     },

@@ -124,7 +124,11 @@
                     <td style="padding: 12px; font-weight: bold; color: #7f8c8d;">{{ item.usuarioPago?.nombre || '--' }}
                     </td>
                     <td style="text-align: center;padding: 12px; display: flex; justify-content: center; gap: 5px;">
-
+                        <button [disabled]="item.montopagado!=0"
+                            style="background: none; border: none; cursor: pointer; font-size: 1.2rem;"
+                            title="Registrar Pago" (click)="pagarRegistro(item)">
+                            💵
+                        </button>
                         <button [disabled]="item.montopagado!=0" (click)="editarRegistro(item)"
                             class="btn btn-warning btn-sm">
                             <i class="fas fa-pencil-alt"></i>

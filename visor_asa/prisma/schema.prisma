@@ -1374,6 +1374,40 @@ model registrogastos {
   @@schema("consolidado")
 }
 
+model series_recibos {
+  id              Int       @id @default(autoincrement())
+  tipo_documento  String    @default("RECIBO") @db.VarChar(20)
+  serie           String    @db.VarChar(10)
+  ultimo_numero   Int       @default(0)
+  longitud_numero Int       @default(6)
+  activo          Boolean   @default(true)
+  updated_at      DateTime? @default(now()) @db.Timestamp(6)
+
+  @@unique([tipo_documento, serie], map: "uq_series_recibos_tipo_serie")
+  @@schema("consolidado")
+}
+
+model estado_situacion_financiera {
+  id            Int       @id @default(autoincrement())
+  periodo       String    @db.VarChar(6)
+  fecha_corte   DateTime  @db.Date
+  tipo_estado   String    @default("SITUACION_FINANCIERA") @db.VarChar(30)
+  grupo         String    @db.VarChar(30)
+  orden         Int
+  codigo_cuenta String?   @db.VarChar(20)
+  rubro         String    @db.VarChar(150)
+  es_total      Boolean   @default(false)
+  saldo         Decimal   @default(0.00) @db.Decimal(15, 2)
+  nota          String?   @db.VarChar(20)
+  detalle_nota  String?
+  moneda        String    @default("PEN") @db.VarChar(3)
+  created_at    DateTime? @default(now()) @db.Timestamp(6)
+
+  @@unique([periodo, grupo, rubro], map: "uq_esf_periodo_grupo_rubro")
+  @@index([periodo, orden], map: "idx_esf_periodo_orden")
+  @@schema("consolidado")
+}
+
 enum GrupoMenu {
   COMPARACIONES
   RESULTADOS

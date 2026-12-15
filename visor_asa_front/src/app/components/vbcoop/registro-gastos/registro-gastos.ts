@@ -158,7 +158,11 @@ export class RegistroGastos implements OnInit {
       })
     );
   }
-
+  abrirModalPago(registro: any): void {
+    this.editar = false;
+    this.limpiarFormularioPago();
+    this.mostrarModalGasto = true;
+  }
   pagarRegistro(registro: any): void {
     this.obtenerNombreSocioObservable(registro.idsocio).subscribe(nombre => {
       this.nombreSocio = nombre;
@@ -203,6 +207,19 @@ export class RegistroGastos implements OnInit {
     this.cdr.detectChanges();
   }
   limpiarFormularioGasto(): void {
+    this.nuevoGasto = {
+      id: 0,
+      idsocio: null,
+      idtipogasto: null,
+      montopactado: null,
+      fecha: new Date().toISOString().substring(0, 10),
+      observacion: '',
+      montopagado: 0,
+      fechaPago: new Date().toISOString().substring(0, 10),
+      moneda: 1,
+    };
+  }
+  limpiarFormularioPago(): void {
     this.nuevoGasto = {
       id: 0,
       idsocio: null,
