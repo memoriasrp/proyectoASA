@@ -213,19 +213,23 @@
     background-color: #ebf5fb !important;
 }
 
+
 .tooltip-detalle {
     display: none;
     position: absolute;
-    left: 20px;
-    bottom: 100%;
+    left: 12px;
+    top: 100%;
+    margin-top: 2px;
     background-color: #1e293b;
     color: #ffffff;
-    padding: 6px 12px;
+    padding: 8px 12px;
     border-radius: 6px;
     font-size: 0.8rem;
+    font-weight: normal;
+    line-height: 1.45;
     white-space: nowrap;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
-    z-index: 100;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+    z-index: 1050;
     pointer-events: none;
 }
 
